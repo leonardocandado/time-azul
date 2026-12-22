@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caio Pompeu Assessoria Esportiva · Vem correr com o Time Azul</title>
+<meta name="claude:search" content="Site de uma assessoria de corrida de rua com fotos do time de camiseta azul, planos presencial e online, eventos do ano, história de uma aluna, galeria de provas, calculadora de pace e perguntas frequentes. Visual azul royal e marinho com títulos em caixa alta. Landing page esportiva com botão de WhatsApp.">
+<meta name="description" content="Assessoria de corrida há 11 anos. Treinos presenciais em Dourados/MS e online. Vem correr com o Time Azul.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Caio Pompeu Assessoria Esportiva">
+<meta property="og:title" content="Vem correr com o Time Azul">
+<meta property="og:description" content="Assessoria de corrida há 11 anos. Treinos presenciais em Dourados/MS e online para qualquer cidade.">
+<meta property="og:url" content="https://leonardocandado.github.io/time-azul/">
+<meta property="og:image" content="https://leonardocandado.github.io/time-azul/fotos/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E4DD7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231E4DD7'/><circle cx='66' cy='30' r='6' fill='white'/><path d='M61 38 L52 56 M59 41 L68 45 L74 38 M58 41 L48 40 L44 34 M52 56 L63 62 L62 75 M52 56 L44 66 L33 64' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Saira:ital,wdth,wght@1,125,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --azul:    #1E4DD7;   /* azul do logo */
+    --azul-2:  #1747C2;
+    --marinho: #061137;   /* o degradê dos posts */
+    --marinho-2: #0B1E5C;
+    --branco:  #FFFFFF;
+    --gelo:    #F3F6FD;
+    --tinta:   #0A1640;
+    --tinta-2: #44517A;
+
+    --sc-canvas: var(--branco);
+    --sc-surface: var(--gelo);
+    --sc-ink: var(--tinta);
+    --sc-ink-soft: var(--tinta-2);
+    --sc-accent: var(--azul);
+    --sc-accent-ink: #fff;
+    --sc-font-display: "Open Sans", system-ui, sans-serif;
+    --sc-font-text: "Open Sans", system-ui, sans-serif;
+    --sc-shadow-color: 226 70% 12%;
+    --r: 6px;
+  }
+  html { background: var(--branco); scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: "Open Sans", system-ui, sans-serif; color: var(--tinta); background: var(--branco); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  :where(p, h1, h2, h3, ul, ol, dl, dd, figure) { margin: 0; }
+  ::selection { background: var(--azul); color: #fff; }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  img { max-width: 100%; display: block; }
+  [id] { scroll-margin-top: 78px; }
+  .wrap { width: min(76rem, 100% - 2 * var(--sc-gutter)); margin-inline: auto; }
+
+  /* tipografia dos posts: Open Sans ExtraBold em caixa alta */
+  .t-big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.02; text-wrap: balance; }
+  .t-h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); }
+  .label { display: inline-block; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+  .label::before { content: ""; display: block; width: 2.6rem; height: 4px; background: currentColor; margin-bottom: .7rem; }
+  .p { font-size: 1.06rem; line-height: 1.7; max-width: 56ch; color: var(--tinta-2); text-wrap: pretty; }
+  .hl { background: var(--azul); color: #fff; padding: .08em .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  /* botões: um rótulo por intenção */
+  .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.5rem; border-radius: var(--r); font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; transition: transform 140ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out), color 160ms var(--sc-ease-out); }
+  .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn--zap { background: var(--azul); color: #fff; box-shadow: 0 8px 20px -8px hsl(226 76% 40% / .6); }
+  .btn--branco { background: #fff; color: var(--azul); }
+  .btn--linha { color: #fff; box-shadow: inset 0 0 0 2px hsl(0 0% 100% / .7); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--zap:hover { background: #2a5be8; }
+    .btn--branco:hover { background: var(--gelo); }
+    .btn--linha:hover { background: hsl(0 0% 100% / .12); }
+  }
+
+  /* ---------- logo ---------- */
+  .logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; }
+  .logo svg { width: 48px; height: 48px; flex: none; }
+  .logo__txt { display: grid; line-height: 1; }
+  .logo__nome { font-family: "Saira", "Open Sans", sans-serif; font-style: italic; font-weight: 800; font-stretch: 125%; font-size: 1.12rem; letter-spacing: .01em; text-transform: uppercase; }
+  .logo__sub { font-size: .58rem; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; margin-top: .3rem; opacity: .85; }
+
+  /* ---------- barra ---------- */
+  .bar { position: fixed; inset: 0 0 auto; z-index: 60; color: #fff; transition: background-color 220ms var(--sc-ease-out), color 220ms var(--sc-ease-out), box-shadow 220ms var(--sc-ease-out); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 78px; }
+  .bar nav { display: flex; align-items: center; gap: 1.8rem; }
+  .bar nav a:not(.btn) { white-space: nowrap; color: inherit; text-decoration: none; font-weight: 600; font-size: .95rem; opacity: .9; }
+  @media (hover: hover) and (pointer: fine) { .bar nav a:not(.btn):hover { opacity: 1; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; } }
+  .bar .btn { padding: .7rem 1.1rem; font-size: .92rem; }
+  .bar.solid { background: #fff; color: var(--tinta); box-shadow: 0 1px 0 hsl(226 40% 88%), 0 8px 24px -16px hsl(226 60% 20% / .35); }
+  .bar.dark { background: hsl(229 80% 9% / .92); backdrop-filter: blur(8px); }
+
+  /* ---------- hero: foto real do time, degradê marinho como nos posts ---------- */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--marinho); }
+  .hero__foto { position: absolute; inset: -4% 0 0 0; height: 108%; }
+  .hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: translateY(calc(var(--hy, 0) * 1px)) scale(1.04); will-change: transform; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--marinho) 0%, hsl(229 80% 12% / .88) 26%, hsl(229 80% 14% / .35) 55%, hsl(229 80% 10% / .2) 72%, hsl(229 80% 8% / .72) 100%); }
+  .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(3rem, 9vh, 6rem); padding-top: 8rem; transform: translateY(calc(var(--hy, 0) * -0.35px)); }
+  .hero h1 { font-size: clamp(2.6rem, 1.3rem + 4.6vw, 5.2rem); margin-top: 1.4rem; max-width: 12ch; text-shadow: 0 2px 30px hsl(229 80% 8% / .35); }
+  .hero__sub { margin-top: 1.4rem; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); line-height: 1.6; max-width: 40ch; color: hsl(225 100% 96%); }
+  .hero__acoes { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; }
+
+  /* ---------- faixa azul ---------- */
+  .faixa { background: var(--azul); color: #fff; }
+  .faixa .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .faixa div { padding: 2rem 0 2rem 2rem; border-left: 1px solid hsl(0 0% 100% / .25); }
+  .faixa div:first-child { border-left: 0; padding-left: 0; }
+  .faixa b { display: block; font-weight: 800; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); text-transform: uppercase; line-height: 1.05; }
+  .faixa span { display: block; margin-top: .35rem; font-size: .95rem; color: hsl(225 100% 93%); }
+
+  /* ---------- treinos ---------- */
+  .sec { padding-block: clamp(4.5rem, 9vw, 8rem); }
+  .sec__head { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .sec__head .label { color: var(--azul); }
+  .sec__head h2 { color: var(--tinta); }
+  .planos { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; }
+  .plano { background: var(--gelo); border-radius: var(--r); overflow: hidden; }
+  .plano__foto { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--marinho); }
+  .plano__foto img { width: 100%; height: 100%; object-fit: cover; }
+  .plano__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, hsl(229 80% 10% / .85), transparent 55%); }
+  .plano__foto h3 { position: absolute; left: 1.5rem; bottom: 1.2rem; z-index: 1; color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); }
+  .plano__foto h3 small { display: block; font-size: .42em; letter-spacing: .14em; font-weight: 600; margin-bottom: .45rem; color: hsl(225 100% 92%); }
+  .plano__txt { padding: 1.6rem 1.5rem 1.8rem; }
+  .plano__txt .p { font-size: 1rem; }
+  .checks { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: .7rem; }
+  .checks li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .65rem; font-weight: 600; font-size: .98rem; line-height: 1.45; }
+  .checks svg { width: 1.4rem; height: 1.4rem; color: var(--azul); margin-top: .02rem; }
+  .plano--sab .checks { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+
+  /* ---------- time azul: eventos (pan) ---------- */
+  #time-azul [data-sc-stage] { background: var(--marinho); color: #fff; overflow: hidden; display: flex; align-items: center; }
+  .rail { gap: clamp(1rem, 2vw, 1.6rem); padding-inline: var(--sc-gutter); align-items: stretch; }
+  .rail__lead { flex: 0 0 min(25rem, 84vw); display: flex; flex-direction: column; justify-content: center; padding-right: 2.5rem; }
+  .rail__lead .label { color: hsl(225 100% 85%); }
+  .rail__lead h2 { margin-top: 1rem; }
+  .rail__lead .p { margin-top: 1.2rem; color: hsl(225 70% 86%); }
+  .ev { flex: 0 0 clamp(15rem, 24vw, 20rem); }
+  .ev__img { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--marinho-2); }
+  .ev__img img { width: 100%; height: 100%; object-fit: cover; }
+  .ev__tag { position: absolute; left: .8rem; top: .8rem; background: var(--azul); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .55rem; border-radius: 3px; }
+  .ev h3 { margin-top: 1rem; font-weight: 800; text-transform: uppercase; font-size: 1.12rem; line-height: 1.2; }
+  .ev p { margin-top: .35rem; font-size: .92rem; line-height: 1.5; color: hsl(225 70% 86%); max-width: 30ch; }
+
+  .rail-nativo { background: var(--marinho); color: #fff; padding-block: 4rem; }
+  .rail-nativo .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sc-gutter); padding-bottom: 1rem; flex-wrap: nowrap; }
+  .rail-nativo .rail > * { scroll-snap-align: start; }
+  .rail-nativo .rail__lead { flex-basis: 82vw; }
+  .rail-nativo .ev { flex-basis: 72vw; }
+
+  /* ---------- provas: mosaico ---------- */
+  .provas { background: var(--gelo); }
+  .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(9rem, 15vw, 13rem); gap: .6rem; }
+  .mosaico figure { position: relative; border-radius: var(--r); overflow: hidden; background: var(--marinho-2); }
+  .mosaico img { width: 100%; height: 100%; object-fit: cover; }
+  .mosaico .a { grid-column: span 2; grid-row: span 2; }
+  .mosaico .b { grid-row: span 2; }
+  .mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .9rem .7rem; font-size: .82rem; font-weight: 600; color: #fff; background: linear-gradient(0deg, hsl(229 80% 10% / .8), transparent); }
+
+  /* ---------- calculadora ---------- */
+  .calc-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .calc-grid .label { color: var(--azul); }
+  .calc-grid h2 { margin: 0 0 1.2rem; }
+  .calc { background: #fff; border: 1px solid hsl(226 40% 88%); border-radius: var(--r); padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 18px 40px -26px hsl(226 60% 25% / .45); }
+  .calc fieldset { border: 0; padding: 0; margin: 0 0 1.3rem; }
+  .calc legend { font-weight: 700; font-size: .9rem; color: var(--tinta-2); margin-bottom: .55rem; padding: 0; }
+  .dist { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .dist label { position: relative; }
+  .dist input[type=radio] { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .dist span { display: block; padding: .55rem .95rem; border-radius: var(--r); border: 2px solid hsl(226 40% 86%); font-weight: 700; font-size: .95rem; transition: background-color 140ms var(--sc-ease-out), border-color 140ms var(--sc-ease-out), color 140ms var(--sc-ease-out); }
+  .dist input:checked + span { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .dist input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .dist label:hover span { border-color: var(--azul); } }
+  .num { font: 700 1.35rem/1 "Open Sans", sans-serif; font-variant-numeric: tabular-nums; width: 4.2rem; padding: .55rem .3rem; text-align: center; border: 2px solid hsl(226 40% 86%); border-radius: var(--r); color: var(--tinta); background: var(--gelo); caret-color: var(--azul); }
+  .num:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; border-color: var(--azul); }
+  .tempo { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+  .tempo b { font-size: 1.3rem; color: var(--tinta-2); }
+  .tempo small { margin-left: .4rem; color: var(--tinta-2); }
+  .out { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: var(--r); overflow: hidden; }
+  .out div { background: var(--azul); color: #fff; padding: 1rem 1.15rem; }
+  .out div + div { background: var(--azul-2); }
+  .out dt { font-size: .85rem; font-weight: 600; color: hsl(225 100% 92%); }
+  .out dd { font-weight: 800; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); line-height: 1.1; margin-top: .25rem; font-variant-numeric: tabular-nums; }
+  .out dd small { font-size: .42em; font-weight: 600; margin-left: .3em; color: hsl(225 100% 92%); }
+  .raia { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; line-height: 1.5; }
+  .raia select { font: 700 1rem "Open Sans", sans-serif; padding: .4rem .5rem; border: 2px solid hsl(226 40% 86%); border-radius: var(--r); background: var(--gelo); color: var(--tinta); }
+  .calc-msg { min-height: 1.4em; margin-top: .6rem; font-size: .9rem; color: var(--tinta-2); }
+  .raias { margin-top: 2rem; max-width: 24rem; }
+  .raias table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .raias caption { text-align: left; font-weight: 800; text-transform: uppercase; font-size: .92rem; margin-bottom: .5rem; }
+  .raias th, .raias td { text-align: left; padding: .4rem 0; border-bottom: 1px solid hsl(226 40% 90%); font-size: .92rem; font-weight: 500; }
+  .raias td { text-align: right; font-weight: 700; }
+  .raias tr.on th, .raias tr.on td { color: var(--azul); }
+  .raias tr.on th { font-weight: 800; }
+
+  /* ---------- convite final ---------- */
+  .final { position: relative; color: #fff; overflow: hidden; background: var(--marinho); }
+  .final > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .final::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, hsl(229 80% 9% / .94) 0%, hsl(229 80% 11% / .82) 42%, hsl(229 80% 12% / .25) 80%); }
+  .final .wrap { position: relative; z-index: 2; padding-block: clamp(5rem, 12vw, 9rem); }
+  .final .label { color: hsl(225 100% 88%); }
+  .final h2 { margin-top: 1rem; font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.4rem); max-width: 14ch; }
+  .final .p { margin-top: 1.3rem; color: hsl(225 100% 94%); max-width: 40ch; }
+
+  footer { background: var(--marinho); color: hsl(225 70% 86%); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: 2.5rem; }
+  footer .logo { color: #fff; }
+  footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; font-size: .9rem; }
+  footer a { color: #fff; font-weight: 600; text-underline-offset: .3em; }
+  .presente { width: 100%; padding-top: 1.5rem; border-top: 1px solid hsl(0 0% 100% / .12); font-size: .88rem; }
+
+
+  .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- histórias ---------- */
+  .historia__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+  .historia__foto { border-radius: var(--r); overflow: hidden; box-shadow: 0 30px 60px -30px hsl(226 60% 20% / .5); }
+  .historia__foto img { width: 100%; height: auto; }
+  .historia .label { color: var(--azul); }
+  .historia h2 { margin-top: 1rem; }
+  .historia__quem { margin: .9rem 0 1.2rem; font-weight: 700; font-size: 1.15rem; color: var(--azul); }
+  .historia__nums { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid hsl(226 40% 88%); }
+  .historia__nums dt { font-size: .85rem; font-weight: 600; color: var(--tinta-2); }
+  .historia__nums dd { font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
+  .historia__frase { margin: 1.8rem 0 0; padding: .9rem 1.2rem; background: var(--azul); color: #fff; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; display: inline-block; border-radius: 3px; }
+
+  /* ---------- motivo ---------- */
+  .motivos { border: 0; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .55rem; max-width: 40rem; }
+  .motivos label { position: relative; }
+  .motivos input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .motivos span { display: block; padding: .6rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: #fff; box-shadow: inset 0 0 0 2px hsl(0 0% 100% / .55); transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out); }
+  .motivos input:checked + span { background: #fff; color: var(--azul); box-shadow: none; }
+  .motivos input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .motivos label:hover span { background: hsl(0 0% 100% / .14); } .motivos label:hover input:checked + span { background: #fff; } }
+  .final__nota { margin-top: 1.2rem; font-size: .9rem; color: hsl(225 100% 90%); max-width: 44ch; }
+
+  @media (max-width: 760px) {
+    .historia__grid { grid-template-columns: 1fr; }
+    .historia__foto { max-width: 26rem; }
+  }
+
+
+  /* ---------- dúvidas ---------- */
+  .duvidas { background: var(--gelo); }
+  .duvidas__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5.5rem); align-items: start; }
+  .duvidas__head { position: sticky; top: 110px; }
+  .duvidas__head .p { margin: 1.2rem 0 1.8rem; }
+  .faq { border-top: 2px solid var(--tinta); }
+  .faq details { border-bottom: 1px solid hsl(226 40% 84%); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.3rem 0; font-weight: 700; font-size: clamp(1.02rem, .95rem + .3vw, 1.18rem); line-height: 1.35; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10h10M10 5v10' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / 1rem no-repeat; transition: transform 200ms var(--sc-ease-out); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  @media (hover: hover) and (pointer: fine) { .faq summary:hover { color: var(--azul); } }
+  .faq summary:focus-visible { outline-offset: 4px; }
+  .faq details > div { padding: 0 3rem 1.5rem 0; color: var(--tinta-2); line-height: 1.7; max-width: 62ch; }
+  .faq details > div p + p, .faq details > div p + ul { margin-top: .6rem; }
+  .faq ul { padding-left: 1.2rem; display: grid; gap: .25rem; }
+  .faq__link { color: var(--azul); font-weight: 700; text-underline-offset: .25em; }
+  .glossario { display: grid; gap: .55rem; }
+  .glossario div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; }
+  .glossario dt { font-weight: 800; color: var(--tinta); }
+  @media (max-width: 760px) {
+    .duvidas__grid { grid-template-columns: 1fr; }
+    .duvidas__head { position: static; }
+    .faq details > div { padding-right: 0; }
+    .glossario div { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* ---------- responsivo ---------- */
+  @media (max-width: 960px) {
+    .bar nav a:not(.btn) { display: none; }
+    .sec__head, .planos, .calc-grid { grid-template-columns: 1fr; }
+    .mosaico { grid-template-columns: repeat(2, 1fr); }
+    .mosaico .b { grid-row: span 1; }
+  }
+  @media (max-width: 640px) {
+    .bar .wrap { height: 66px; }
+    .logo svg { width: 40px; height: 40px; }
+    .logo__nome { font-size: .95rem; }
+    .logo__sub { font-size: .5rem; letter-spacing: .32em; }
+    .bar .btn { padding: .6rem .8rem; font-size: .82rem; }
+    .bar .btn svg { display: none; }
+    .hero__foto img { object-position: 38% 30%; }
+    .faixa .wrap { grid-template-columns: 1fr; }
+    .faixa div, .faixa div:first-child { padding: 1.2rem 0; border-left: 0; border-top: 1px solid hsl(0 0% 100% / .2); }
+    .faixa div:first-child { border-top: 0; }
+    .plano--sab .checks { grid-template-columns: 1fr; }
+    .out { grid-template-columns: 1fr; }
+    .final::before { background: linear-gradient(0deg, hsl(229 80% 9% / .95) 20%, hsl(229 80% 11% / .7) 70%, hsl(229 80% 12% / .4)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__foto img, .hero .wrap { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Emblema redesenhado a partir do logo do perfil (círculo azul, anel, corredor e ondas) -->
+    <mask id="anel-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <circle cx="54" cy="54" r="35" fill="#fff"/>
+      <circle cx="50.5" cy="51" r="31" fill="#000"/>
+      <path d="M0 0 H62 L40 50 L0 62 Z" fill="#000"/>
+    </mask>
+    <symbol id="emblema" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#1E4DD7"/>
+      <rect width="100" height="100" fill="#fff" mask="url(#anel-m)"/>
+      <path d="M5 50 C17 42 29 46 39 50 C45 52.5 50 53.5 55 52.5 C49 57.5 42 58 35 55.5 C25 52 15 49 5 50 Z" fill="#fff"/>
+      <path d="M10 61 C21 55 31 58 40 61 C45 62.5 49 62.5 53 61.5 C47 66 40 66.5 33 64.5 C25 62.5 17 60.5 10 61 Z" fill="#fff"/>
+      <circle cx="67" cy="29" r="6" fill="#fff"/>
+      <path d="M62 37.5 L53 55" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M60 41 L69 45.5 L75.5 38.5 M59 41 L49 40 L45 33.5 M53 55 L64 61.5 L63 74.5 M53 55 L45.5 65.5 L34.5 64" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Caio Pompeu Assessoria Esportiva, início">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emblema"/></svg>
+      <span class="logo__txt"><span class="logo__nome">Caio Pompeu</span><span class="logo__sub">Assessoria Esportiva</span></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#treinos">Treinos</a>
+      <a href="#time-azul">Time Azul</a>
+      <a href="#historias">Histórias</a>
+      <a href="#pace">Calculadora</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn--zap" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Quero%20come%C3%A7ar%20a%20correr%20com%20o%20Time%20Azul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Comece a correr</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <section class="hero on-dark" aria-labelledby="h1">
+    <div class="hero__foto"><img src="fotos/hero.jpg" width="1400" height="932" alt="Atletas do Time Azul reunidos antes da largada da Corrida da UFGD, com a tenda azul da assessoria ao fundo" fetchpriority="high"></div>
+    <div class="wrap">
+      <p class="label">Caio Pompeu Assessoria Esportiva</p>
+      <h1 id="h1" class="t-big">Vem correr com o Time Azul</h1>
+      <p class="hero__sub">Assessoria de corrida há 11 anos. Treinos presenciais em Dourados/MS e online para qualquer cidade.</p>
+      <div class="hero__acoes">
+        <a class="btn btn--zap" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Quero%20come%C3%A7ar%20a%20correr%20com%20o%20Time%20Azul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Comece a correr</a>
+        <a class="btn btn--linha" href="#treinos">Ver como funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa" aria-label="Sobre a assessoria">
+    <div class="wrap">
+      <div><b>11 anos</b><span>de assessoria de corrida</span></div>
+      <div><b>CREF 010407-G/MS</b><span>profissional de Educação Física registrado</span></div>
+      <div><b>Dourados + online</b><span>treine perto ou de onde estiver</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="treinos">
+    <div class="wrap">
+      <div class="sec__head" data-sc-in data-sc-stagger="60">
+        <div>
+          <h2 class="t-big t-h2">Do primeiro quilômetro à meia maratona</h2>
+        </div>
+        <p class="p">Cada aluno recebe um planejamento feito para o seu objetivo, seja sair do zero, fazer a primeira prova ou subir de nível na corrida de rua. Você escolhe como treinar.</p>
+      </div>
+
+      <div class="planos">
+        <article class="plano plano--sab" data-sc-in>
+          <div class="plano__foto">
+            <img src="fotos/presencial.jpg" alt="Aluno do Time Azul correndo na avenida em Dourados" loading="lazy" style="object-position:50% 30%">
+            <h3 class="t-big"><small>Dourados/MS</small>Presencial</h3>
+          </div>
+          <div class="plano__txt">
+            <p class="p">Treinos em grupo, com o treinador acompanhando de perto. E no Treino Longo de Sábado tem estrutura pensada para você:</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Guarda-volume</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Porta-chaves e celulares</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Banheiro exclusivo</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Mesa de café da manhã</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>2 pontos de hidratação</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Bastões e pistola de massagem</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="plano" data-sc-in>
+          <div class="plano__foto">
+            <img src="fotos/online.jpg" alt="Corredor treinando sozinho na rua com o agasalho do Time Azul" loading="lazy" style="object-position:50% 40%">
+            <h3 class="t-big"><small>Qualquer cidade</small>Online</h3>
+          </div>
+          <div class="plano__txt">
+            <p class="p">Mora fora de Dourados? Você treina com o mesmo método, direção e estratégia, mesmo à distância.</p>
+            <ul class="checks">
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Treinos personalizados para o seu objetivo</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Acompanhamento direto com o treinador</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Feedback contínuo</li>
+              <li><svg aria-hidden="true"><use href="#ok"/></svg>Planilha atualizada toda semana conforme a sua evolução</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="time-azul" class="on-dark" data-sc-act="pan" data-sc-span="2.8" aria-labelledby="h-time">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <p class="label">Time Azul</p>
+          <h2 id="h-time" class="t-big t-h2">Aqui ninguém corre sozinho</h2>
+          <p class="p">Além dos treinos, o ano tem encontros que já viraram tradição. União, parceria e amizade.</p>
+        </div>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/namorados.jpg" alt="Casal se beijando na chegada da Corrida dos Namorados" loading="lazy"><span class="ev__tag">3ª edição</span></div>
+          <h3>Corrida dos Namorados</h3>
+          <p>O amor é azul. Casais correndo juntos todo mês de junho.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/revezamento.jpg" alt="Duplas reunidas no Revezamento em Duplas" loading="lazy"><span class="ev__tag">3ª edição</span></div>
+          <h3>Revezamento em Duplas</h3>
+          <p>Uma manhã de parceria, com dois atletas dividindo o percurso.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/carnaval.jpg" alt="Alunas fantasiadas no bloco de carnaval do Time Azul" loading="lazy" style="object-position:50% 35%"><span class="ev__tag">Carnaval 2026</span></div>
+          <h3>Bloco Unidos do Time Azul</h3>
+          <p>Corrida e carnaval combinam. O bloco saiu fantasiado e de tênis.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/natal.jpg" alt="Grupo comemorando no Treino de Natal Solidário, com Papai Noel" loading="lazy" style="object-position:50% 40%"><span class="ev__tag">Dezembro</span></div>
+          <h3>Treino de Natal Solidário</h3>
+          <p>O último treino do ano, com o time inteiro reunido.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/outubro-rosa.jpg" alt="Alunas e alunos de rosa no treino do Outubro Rosa" loading="lazy" style="object-position:55% 50%"><span class="ev__tag">Outubro</span></div>
+          <h3>Outubro Rosa</h3>
+          <p>O azul vira rosa, com treino e café de confraternização.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/assessorias.jpg" alt="Largada da Corrida das Assessorias com o pórtico Porto Track and Field" loading="lazy" style="object-position:30% 50%"><span class="ev__tag">Setembro</span></div>
+          <h3>Corrida das Assessorias</h3>
+          <p>Porto Track&amp;Field Experience Running, organizada junto com outras assessorias de Dourados.</p>
+        </article>
+        <article class="ev">
+          <div class="ev__img"><img src="fotos/cafe.jpg" alt="Alunos no café da manhã de confraternização" loading="lazy"><span class="ev__tag">Confraternização</span></div>
+          <h3>Café da manhã do time</h3>
+          <p>Depois do treino, mesa posta para conversar e celebrar junto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec historia" id="historias" aria-labelledby="h-hist">
+    <div class="wrap historia__grid">
+      <figure class="historia__foto" data-sc-reveal="up" data-sc-reveal-at="0.1 0.4">
+        <img src="fotos/marina.jpg" width="720" height="900" alt="Marina Rodrigues com a camiseta do Time Azul" loading="lazy">
+      </figure>
+      <div data-sc-in data-sc-stagger="60">
+        <p class="label">Histórias do Time Azul</p>
+        <h2 id="h-hist" class="t-big t-h2">Essa é a Marina</h2>
+        <p class="historia__quem">45 anos. Mãe. Esposa. Enfermeira.</p>
+        <p class="p">Em maio, correu a Meia Maratona das Cataratas, em Foz do Iguaçu. Sem fórmula milagrosa e sem colocar a saúde em risco: chegou na prova treinada na medida certa, descansada e com a periodização calculada para correr forte no dia certo.</p>
+        <dl class="historia__nums">
+          <div><dt>Tempo</dt><dd>1h57</dd></div>
+          <div><dt>Pace</dt><dd>5:34/km</dd></div>
+          <div><dt>Distância</dt><dd>21 km</dd></div>
+        </dl>
+        <blockquote class="historia__frase">“Caio me ajudou a evoluir.”</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec provas" id="provas" aria-labelledby="h-provas">
+    <div class="wrap">
+      <div class="sec__head" data-sc-in data-sc-stagger="60">
+        <div>
+          <h2 id="h-provas" class="t-big t-h2">Da primeira prova à Bonito 21K</h2>
+        </div>
+        <p class="p">Bonito 21K, Buenos Aires, Corrida da UFGD e as provas de Dourados. Na largada ou na chegada, o Time Azul vai junto.</p>
+      </div>
+      <div class="mosaico">
+        <figure class="a"><img src="fotos/prova-1.jpg" alt="Atleta do Time Azul correndo em asfalto molhado" loading="lazy" style="object-position:50% 40%"></figure>
+        <figure class="b"><img src="fotos/prova-4.jpg" alt="Atleta com número de peito correndo entre as árvores" loading="lazy"></figure>
+        <figure><img src="fotos/prova-6.jpg" alt="Pódio de prova com atletas premiados" loading="lazy"></figure>
+        <figure><img src="fotos/prova-7.jpg" alt="Dupla do Time Azul mostrando as medalhas" loading="lazy" style="object-position:50% 30%"><figcaption>Medalha no peito</figcaption></figure>
+        <figure><img src="fotos/prova-5.jpg" alt="Atletas correndo em Buenos Aires em frente à Casa Rosada" loading="lazy" style="object-position:50% 45%"><figcaption>Buenos Aires</figcaption></figure>
+        <figure><img src="fotos/prova-2.jpg" alt="Atleta concentrado durante prova de rua" loading="lazy"></figure>
+        <figure><img src="fotos/prova-3.jpg" alt="Atleta passando pela praça durante a prova" loading="lazy"></figure>
+        <figure><img src="fotos/prova-8.jpg" alt="Dois alunos do Time Azul sorrindo ao lado da bandeira da assessoria" loading="lazy" style="object-position:50% 30%"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pace" aria-labelledby="h-pace">
+    <div class="wrap calc-grid">
+      <div data-sc-in data-sc-stagger="60">
+        <h2 id="h-pace" class="t-big t-h2">Qual é o seu pace?</h2>
+        <p class="p">Coloque a distância e o tempo da sua prova ou treino. A calculadora mostra o ritmo por quilômetro e quanto dá uma volta na pista.</p>
+        <div class="raias">
+          <table>
+            <caption>Distância das raias</caption>
+            <tbody id="raias-body"></tbody>
+          </table>
+        </div>
+      </div>
+      <form class="calc" id="calc" novalidate>
+        <fieldset>
+          <legend>Distância</legend>
+          <div class="dist">
+            <label><input type="radio" name="d" value="5" checked><span>5 km</span></label>
+            <label><input type="radio" name="d" value="10"><span>10 km</span></label>
+            <label><input type="radio" name="d" value="21.0975"><span>21 km</span></label>
+            <label><input type="radio" name="d" value="42.195"><span>42 km</span></label>
+            <label><input type="radio" name="d" value="x"><span>Outra</span></label>
+            <input class="num" id="km" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="km" aria-label="Distância em quilômetros" hidden style="width:5.5rem">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Tempo</legend>
+          <div class="tempo">
+            <input class="num" id="h" type="number" inputmode="numeric" min="0" max="23" value="0" aria-label="Horas"><b>:</b>
+            <input class="num" id="m" type="number" inputmode="numeric" min="0" max="59" value="30" aria-label="Minutos"><b>:</b>
+            <input class="num" id="s" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Segundos">
+            <small>h : min : s</small>
+          </div>
+        </fieldset>
+        <dl class="out" aria-live="polite">
+          <div><dt>Pace</dt><dd id="o-pace">6:00<small>/km</small></dd></div>
+          <div><dt>Velocidade</dt><dd id="o-vel">10,0<small>km/h</small></dd></div>
+        </dl>
+        <p class="raia"><label for="lane">Na raia</label><select id="lane"></select><span id="o-lane">uma volta de 400 m sai em 2:24.</span></p>
+        <p class="calc-msg" id="calc-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec duvidas" id="duvidas" aria-labelledby="h-duv">
+    <div class="wrap duvidas__grid">
+      <div class="duvidas__head" data-sc-in data-sc-stagger="60">
+        <h2 id="h-duv" class="t-big t-h2">Antes de começar</h2>
+        <p class="p">As perguntas que todo mundo faz antes do primeiro treino. Não achou a sua? Pergunte direto para o Caio.</p>
+        <a class="btn btn--zap" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20treinos." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Perguntar ao Caio</a>
+      </div>
+      <div class="faq">
+        <details name="faq" open>
+          <summary>Nunca corri. Dá para começar?</summary>
+          <div><p>Dá. O planejamento parte do seu nível de hoje, seja para começar na corrida do jeito certo ou para evoluir com mais performance. Ninguém precisa chegar pronto, e o treino respeita o seu ritmo.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Como funciona o treino presencial?</summary>
+          <div><p>São treinos em grupo em Dourados, com o treinador acompanhando de perto. No sábado tem o Treino Longo, com estrutura montada para o time. O local e os horários da semana o Caio passa pelo WhatsApp.</p></div>
+        </details>
+        <details name="faq">
+          <summary>O que levar no treino de sábado?</summary>
+          <div><p>Tênis de corrida e roupa de treino. O resto já está lá:</p>
+            <ul>
+              <li>guarda-volume e porta-chaves e celulares;</li>
+              <li>banheiro exclusivo;</li>
+              <li>2 pontos de hidratação durante o treino;</li>
+              <li>mesa de café da manhã no final;</li>
+              <li>bastões e pistola de massagem para recuperar.</li>
+            </ul></div>
+        </details>
+        <details name="faq">
+          <summary>Moro fora de Dourados. Posso treinar?</summary>
+          <div><p>Pode, pelo plano online. Você recebe treinos personalizados para o seu objetivo, acompanhamento direto com o treinador, feedback contínuo e a planilha atualizada toda semana conforme a sua evolução.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Preciso ter meta de prova ou de maratona?</summary>
+          <div><p>Não. Nem todo ciclo precisa terminar em maratona, e ela tem que acontecer no momento certo. No Time Azul tem gente que corre pela saúde, pela rotina, pela primeira prova ou pelo simples prazer de correr.</p></div>
+        </details>
+        <details name="faq">
+          <summary>Quanto custa?</summary>
+          <div><p>Depende do plano, presencial ou online. O Caio passa os valores e os horários pelo WhatsApp.</p>
+            <p><a class="faq__link" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Queria%20saber%20os%20valores%20e%20hor%C3%A1rios%20dos%20treinos." target="_blank" rel="noopener">Pedir valores no WhatsApp</a></p></div>
+        </details>
+        <details name="faq">
+          <summary>Pace, fartlek, longão: o que é isso?</summary>
+          <div><dl class="glossario">
+            <div><dt>Pace</dt><dd>quanto tempo você leva para correr 1 km. <a class="faq__link" href="#pace">Calcule o seu</a>.</dd></div>
+            <div><dt>Regenerativo</dt><dd>treino leve, para o corpo se recuperar.</dd></div>
+            <div><dt>Intervalado</dt><dd>trechos mais fortes com pausas entre eles.</dd></div>
+            <div><dt>Fartlek</dt><dd>corrida contínua alternando ritmos, sem parar.</dd></div>
+            <div><dt>Longão</dt><dd>o treino mais longo da semana, no Time Azul aos sábados.</dd></div>
+          </dl></div>
+        </details>
+        <details name="faq">
+          <summary>Quem é o treinador?</summary>
+          <div><p>Caio Pompeu, profissional de Educação Física com registro CREF 010407-G/MS. Há 11 anos à frente da assessoria de corrida em Dourados.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final on-dark" id="motivo" aria-labelledby="h-final">
+    <img src="fotos/time.jpg" alt="" loading="lazy">
+    <div class="wrap" data-sc-in data-sc-stagger="70">
+      <p class="label">Fala, Time Azul</p>
+      <h2 id="h-final" class="t-big">No Time Azul, cada um tem um motivo para correr</h2>
+      <p class="p">Qual é o seu? Escolha e mande direto para o Caio.</p>
+      <fieldset class="motivos">
+        <legend class="vh">Seu motivo para correr</legend>
+        <label><input type="radio" name="motivo" value="cuidar da saúde" checked><span>Cuidar da saúde</span></label>
+        <label><input type="radio" name="motivo" value="correr a minha primeira prova"><span>Minha primeira prova</span></label>
+        <label><input type="radio" name="motivo" value="baixar o meu tempo"><span>Baixar meu tempo</span></label>
+        <label><input type="radio" name="motivo" value="fazer a minha primeira meia maratona"><span>Primeira meia maratona</span></label>
+        <label><input type="radio" name="motivo" value="desestressar e ter uma rotina"><span>Desestressar</span></label>
+        <label><input type="radio" name="motivo" value="fazer amigos que correm"><span>Fazer amigos</span></label>
+      </fieldset>
+      <div class="hero__acoes">
+        <a class="btn btn--branco" id="zap-motivo" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Quero%20come%C3%A7ar%20a%20correr%20com%20o%20Time%20Azul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Comece a correr</a>
+        <a class="btn btn--linha" id="zap-amigo" href="https://wa.me/?text=Bora%20correr%20comigo%20no%20Time%20Azul%3F" target="_blank" rel="noopener">Chamar um amigo</a>
+      </div>
+      <p class="final__nota">Correr junto é melhor. Mande o convite para quem você quer ver na largada com você.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="on-dark">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Voltar ao início">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#emblema"/></svg>
+      <span class="logo__txt"><span class="logo__nome">Caio Pompeu</span><span class="logo__sub">Assessoria Esportiva</span></span>
+    </a>
+    <ul>
+      <li>Dourados/MS</li>
+      <li>CREF 010407-G/MS</li>
+      <li><a href="https://wa.me/5567996387504" target="_blank" rel="noopener">(67) 99638-7504</a></li>
+      <li><a href="https://www.instagram.com/caiopompeuassessoriaesportiva/" target="_blank" rel="noopener">@caiopompeuassessoriaesportiva</a></li>
+    </ul>
+    <p class="presente">Um presente do Time Azul para o Caio.</p>
+  </div>
+</footer>
+
+<script src="scrollcraft.js"></script>
+<script>
+// no celular a faixa de eventos vira um carrossel de arrastar com o dedo
+if (matchMedia('(max-width: 760px)').matches) {
+  var ta = document.getElementById('time-azul');
+  ta.removeAttribute('data-sc-act'); ta.removeAttribute('data-sc-span');
+  ta.querySelector('[data-sc-stage]').removeAttribute('data-sc-stage');
+  ta.querySelector('[data-sc-pan]').removeAttribute('data-sc-pan');
+  ta.classList.add('rail-nativo');
+}
+ScrollCraft.mount(document.body);
+
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('bar');
+  var hero = document.querySelector('.hero');
+  var darks = Array.prototype.slice.call(document.querySelectorAll('.on-dark'));
+  function under(y0) { return darks.some(function (s) { var r = s.getBoundingClientRect(); return r.top < y0 && r.bottom > y0; }); }
+
+  // barra: transparente sobre a foto do topo, depois branca (ou marinho sobre seções escuras)
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = scrollY, h = hero.offsetHeight;
+      var past = y > h - 90;
+      var dark = under(40);
+      bar.classList.toggle('solid', past && !dark);
+      bar.classList.toggle('dark', past && dark);
+      if (!reduce && y < h) hero.style.setProperty('--hy', (y * 0.25).toFixed(1));
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- calculadora ---------- */
+  var form = document.getElementById('calc');
+  var km = document.getElementById('km');
+  var lane = document.getElementById('lane');
+  var raiasBody = document.getElementById('raias-body');
+  var msg = document.getElementById('calc-msg');
+  function fmtPace(sec) {
+    var m = Math.floor(sec / 60), s = Math.round(sec - m * 60);
+    if (s === 60) { m++; s = 0; }
+    return m + ':' + String(s).padStart(2, '0');
+  }
+  // pista oficial de 400 m: 2 retas de 84,39 m + curva no raio da linha de corrida de cada raia
+  var laneDist = [];
+  for (var i = 1; i <= 8; i++) {
+    var r = 36.5 + 1.22 * (i - 1) + 0.2;
+    laneDist.push(i === 1 ? 400 : 2 * 84.39 + 2 * Math.PI * r);
+  }
+  laneDist.forEach(function (d, i) {
+    var o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + 'ª'; lane.appendChild(o);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<th scope="row">' + (i + 1) + 'ª raia</th><td>' + Math.round(d) + ' m</td>';
+    raiasBody.appendChild(tr);
+  });
+  function calc() {
+    var dv = form.querySelector('input[name=d]:checked').value;
+    km.hidden = dv !== 'x';
+    var dist = dv === 'x' ? parseFloat(String(km.value).replace(',', '.')) : parseFloat(dv);
+    var sec = (+document.getElementById('h').value || 0) * 3600 + (+document.getElementById('m').value || 0) * 60 + (+document.getElementById('s').value || 0);
+    var li = +lane.value;
+    Array.prototype.forEach.call(raiasBody.children, function (tr, i) { tr.classList.toggle('on', i === li); });
+    if (!dist || dist <= 0) { msg.textContent = 'Digite a distância em quilômetros para ver o pace.'; return; }
+    if (!sec) { msg.textContent = 'Coloque o tempo da prova para ver o pace.'; return; }
+    msg.textContent = '';
+    var pace = sec / dist;
+    document.getElementById('o-pace').innerHTML = fmtPace(pace) + '<small>/km</small>';
+    document.getElementById('o-vel').innerHTML = (dist / (sec / 3600)).toFixed(1).replace('.', ',') + '<small>km/h</small>';
+    document.getElementById('o-lane').textContent = 'uma volta de ' + Math.round(laneDist[li]) + ' m sai em ' + fmtPace(pace * laneDist[li] / 1000) + '.';
+  }
+  form.addEventListener('input', calc);
+  form.addEventListener('change', calc);
+  form.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
+  calc();
+})();
+
+  /* ================== MOTIVO + CONVITE ================== */
+  (function () {
+    var zap = document.getElementById('zap-motivo');
+    var amigo = document.getElementById('zap-amigo');
+    function upd() {
+      var m = document.querySelector('input[name=motivo]:checked').value;
+      zap.href = 'https://wa.me/5567996387504?text=' + encodeURIComponent('Oi Caio! Quero começar a correr com o Time Azul. Meu motivo: ' + m + '.');
+      amigo.href = 'https://wa.me/?text=' + encodeURIComponent('Bora correr comigo no Time Azul? Meu motivo é ' + m + '. Fala com o Caio: https://wa.me/5567996387504');
+    }
+    document.querySelectorAll('input[name=motivo]').forEach(function (r) { r.addEventListener('change', upd); });
+    upd();
+  })();
+</script>
+</body>
+</html>
