@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E4DD7">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%231E4DD7'/><circle cx='66' cy='30' r='6' fill='white'/><path d='M61 38 L52 56 M59 41 L68 45 L74 38 M58 41 L48 40 L44 34 M52 56 L63 62 L62 75 M52 56 L44 66 L33 64' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22105 -25 530 530%22%3E %3CclipPath id=%22c%22%3E%3Ccircle cx=%22370%22 cy=%22240%22 r=%22265%22/%3E%3C/clipPath%3E %3Ccircle cx=%22370%22 cy=%22240%22 r=%22265%22 fill=%22%231E4DD7%22/%3E %3Cg clip-path=%22url%28%23c%29%22%3E %3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E %3Cpath d=%22M246 186 A185 185 0 1 1 318 400%22 stroke-width=%2222%22/%3E %3Cpath d=%22M336 98 A174 174 0 0 1 478 80%22 stroke-width=%2211%22/%3E %3Cpath d=%22M468 200 C456 226 446 248 434 270%22 stroke-width=%2244%22/%3E %3Cpath d=%22M474 204 C496 216 520 226 540 222 C556 218 566 206 576 194%22 stroke-width=%2226%22/%3E %3Cpath d=%22M440 272 C470 282 494 290 512 300 C506 320 498 338 486 356%22 stroke-width=%2230%22/%3E %3Cpath d=%22M430 276 C418 300 406 326 396 350 C388 370 380 388 370 404%22 stroke-width=%2230%22/%3E %3Cpath d=%22M462 206 C440 214 420 226 400 242%22 stroke-width=%2226%22/%3E %3C/g%3E %3Ccircle cx=%22496%22 cy=%22156%22 r=%2230%22 fill=%22%23fff%22/%3E %3Cpath fill=%22%23fff%22 d=%22M104 278 C168 246 232 208 290 216 C334 222 364 232 408 230 C382 252 344 260 298 256 C232 250 172 264 104 278 Z%22/%3E %3Cpath fill=%22%23fff%22 d=%22M72 392 C142 334 232 288 318 270 C354 263 386 254 414 240 C392 272 356 294 314 304 C232 322 156 352 72 392 Z%22/%3E %3C/g%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Saira:ital,wdth,wght@1,125,800&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
     --branco:  #FFFFFF;
     --gelo:    #F3F6FD;
     --tinta:   #0A1640;
-    --tinta-2: #44517A;
+    --tinta-2: #34416C;
 
     --sc-canvas: var(--branco);
     --sc-surface: var(--gelo);
@@ -55,11 +55,11 @@
   .wrap { width: min(76rem, 100% - 2 * var(--sc-gutter)); margin-inline: auto; }
 
   /* tipografia dos posts: Open Sans ExtraBold em caixa alta */
-  .t-big { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.02; text-wrap: balance; }
-  .t-h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); }
+  .t-big { font-weight: 800; text-transform: uppercase; letter-spacing: -.025em; line-height: 1; text-wrap: balance; }
+  .t-h2 { font-size: clamp(1.9rem, 1.1rem + 2.3vw, 3.1rem); }
   .label { display: inline-block; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
   .label::before { content: ""; display: block; width: 2.6rem; height: 4px; background: currentColor; margin-bottom: .7rem; }
-  .p { font-size: 1.06rem; line-height: 1.7; max-width: 56ch; color: var(--tinta-2); text-wrap: pretty; }
+  .p { font-size: 1.06rem; font-weight: 500; line-height: 1.65; max-width: 56ch; color: var(--tinta-2); text-wrap: pretty; }
   .hl { background: var(--azul); color: #fff; padding: .08em .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
   /* botões: um rótulo por intenção */
@@ -94,24 +94,26 @@
 
   /* ---------- hero: foto real do time, degradê marinho como nos posts ---------- */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--marinho); }
-  .hero__foto { position: absolute; inset: -4% 0 0 0; height: 108%; }
-  .hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform: translateY(calc(var(--hy, 0) * 1px)) scale(1.04); will-change: transform; }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, var(--marinho) 0%, hsl(229 80% 12% / .88) 26%, hsl(229 80% 14% / .35) 55%, hsl(229 80% 10% / .2) 72%, hsl(229 80% 8% / .72) 100%); }
-  .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(3rem, 9vh, 6rem); padding-top: 8rem; transform: translateY(calc(var(--hy, 0) * -0.35px)); }
-  .hero h1 { font-size: clamp(2.6rem, 1.3rem + 4.6vw, 5.2rem); margin-top: 1.4rem; max-width: 12ch; text-shadow: 0 2px 30px hsl(229 80% 8% / .35); }
-  .hero__sub { margin-top: 1.4rem; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); line-height: 1.6; max-width: 40ch; color: hsl(225 100% 96%); }
+  /* capa em camadas: fundo desfocado (longe), título (meio), atleta nítido (perto) */
+  .cena { --W: max(118vw, calc(118svh * 1.7775)); position: absolute; top: 50%; left: calc(70vw - .43 * var(--W)); width: var(--W); aspect-ratio: 1.7775; translate: 0 -50%; pointer-events: none; }
+  .cena__fundo { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(1.05); transform: translate3d(var(--fx, 0), var(--fy, 0), 0) scale(1.06); will-change: transform; }
+  .cena--frente { z-index: 3; }
+  .cena__atleta { position: absolute; left: 31.898%; top: 13.347%; width: 22.119%; height: auto; filter: drop-shadow(0 30px 40px hsl(229 80% 6% / .45)); transform: translate3d(var(--ax, 0), var(--ay, 0), 0); will-change: transform; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+      linear-gradient(90deg, var(--marinho) 0%, hsl(229 80% 9% / .92) 22%, hsl(229 80% 10% / .55) 42%, transparent 62%),
+      linear-gradient(0deg, var(--marinho) 0%, hsl(229 80% 10% / .5) 16%, transparent 38%),
+      linear-gradient(180deg, hsl(229 80% 8% / .55) 0%, transparent 16%); }
+  .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(3rem, 10vh, 6.5rem); padding-top: 8rem; }
+  .hero .wrap > p { max-width: 40rem; }
+  .hero h1 { white-space: nowrap; }
+  @media (max-width: 700px) { .hero h1 { white-space: normal; } }
+  .hero h1 { font-size: clamp(2.5rem, 1.1rem + 4.4vw, 5.4rem); line-height: .96; letter-spacing: -.035em; margin-top: 1.2rem; }
+  .hero__sub { margin-top: 1.5rem; font-weight: 500; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); line-height: 1.6; max-width: 40ch; color: hsl(225 100% 96%); }
   .hero__acoes { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; }
 
-  /* ---------- faixa azul ---------- */
-  .faixa { background: var(--azul); color: #fff; }
-  .faixa .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .faixa div { padding: 2rem 0 2rem 2rem; border-left: 1px solid hsl(0 0% 100% / .25); }
-  .faixa div:first-child { border-left: 0; padding-left: 0; }
-  .faixa b { display: block; font-weight: 800; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.1rem); text-transform: uppercase; line-height: 1.05; }
-  .faixa span { display: block; margin-top: .35rem; font-size: .95rem; color: hsl(225 100% 93%); }
 
   /* ---------- treinos ---------- */
-  .sec { padding-block: clamp(4.5rem, 9vw, 8rem); }
+  .sec { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
   .sec__head { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem 4rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .sec__head .label { color: var(--azul); }
   .sec__head h2 { color: var(--tinta); }
@@ -135,13 +137,13 @@
   .rail__lead { flex: 0 0 min(25rem, 84vw); display: flex; flex-direction: column; justify-content: center; padding-right: 2.5rem; }
   .rail__lead .label { color: hsl(225 100% 85%); }
   .rail__lead h2 { margin-top: 1rem; }
-  .rail__lead .p { margin-top: 1.2rem; color: hsl(225 70% 86%); }
-  .ev { flex: 0 0 clamp(15rem, 24vw, 20rem); }
+  .rail__lead .p { margin-top: 1.2rem; color: hsl(225 80% 91%); }
+  .ev { flex: 0 0 clamp(16rem, 25vw, 22rem); }
   .ev__img { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--marinho-2); }
   .ev__img img { width: 100%; height: 100%; object-fit: cover; }
-  .ev__tag { position: absolute; left: .8rem; top: .8rem; background: var(--azul); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .35rem .55rem; border-radius: 3px; }
-  .ev h3 { margin-top: 1rem; font-weight: 800; text-transform: uppercase; font-size: 1.12rem; line-height: 1.2; }
-  .ev p { margin-top: .35rem; font-size: .92rem; line-height: 1.5; color: hsl(225 70% 86%); max-width: 30ch; }
+  .ev__quando { margin-top: 1rem; font-size: .85rem; font-weight: 700; color: hsl(222 100% 78%); }
+  .ev h3 { margin-top: .2rem; font-weight: 800; text-transform: uppercase; font-size: 1.12rem; line-height: 1.2; }
+  .ev h3 + p { margin-top: .35rem; font-size: .95rem; line-height: 1.55; color: hsl(225 80% 91%); max-width: 32ch; }
 
   .rail-nativo { background: var(--marinho); color: #fff; padding-block: 4rem; }
   .rail-nativo .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sc-gutter); padding-bottom: 1rem; flex-wrap: nowrap; }
@@ -157,6 +159,12 @@
   .mosaico .a { grid-column: span 2; grid-row: span 2; }
   .mosaico .b { grid-row: span 2; }
   .mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem .9rem .7rem; font-size: .82rem; font-weight: 600; color: #fff; background: linear-gradient(0deg, hsl(229 80% 10% / .8), transparent); }
+
+
+  .sec__head--pilha { grid-template-columns: 1fr; gap: 1.2rem; max-width: 46rem; }
+  .mosaico { grid-auto-flow: dense; }
+  .mosaico__titulo { grid-column: span 2; align-self: end; padding: 0 2rem 1.5rem 0; }
+  .mosaico__titulo .p { margin-top: 1rem; }
 
   /* ---------- calculadora ---------- */
   .calc-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -188,7 +196,8 @@
   .calc-msg { min-height: 1.4em; margin-top: .6rem; font-size: .9rem; color: var(--tinta-2); }
   .raias { margin-top: 2rem; max-width: 24rem; }
   .raias table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-  .raias caption { text-align: left; font-weight: 800; text-transform: uppercase; font-size: .92rem; margin-bottom: .5rem; }
+  .raias summary { cursor: pointer; font-weight: 700; color: var(--azul); text-underline-offset: .25em; text-decoration: underline; margin-bottom: .5rem; width: max-content; }
+  .raias[open] summary { margin-bottom: .8rem; }
   .raias th, .raias td { text-align: left; padding: .4rem 0; border-bottom: 1px solid hsl(226 40% 90%); font-size: .92rem; font-weight: 500; }
   .raias td { text-align: right; font-weight: 700; }
   .raias tr.on th, .raias tr.on td { color: var(--azul); }
@@ -200,7 +209,7 @@
   .final::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, hsl(229 80% 9% / .94) 0%, hsl(229 80% 11% / .82) 42%, hsl(229 80% 12% / .25) 80%); }
   .final .wrap { position: relative; z-index: 2; padding-block: clamp(5rem, 12vw, 9rem); }
   .final .label { color: hsl(225 100% 88%); }
-  .final h2 { margin-top: 1rem; font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.4rem); max-width: 14ch; }
+  .final h2 { margin-top: 1rem; font-size: clamp(2.1rem, 1.2rem + 2.8vw, 3.8rem); max-width: 16ch; }
   .final .p { margin-top: 1.3rem; color: hsl(225 100% 94%); max-width: 40ch; }
 
   footer { background: var(--marinho); color: hsl(225 70% 86%); }
@@ -223,13 +232,13 @@
   .historia__nums { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid hsl(226 40% 88%); }
   .historia__nums dt { font-size: .85rem; font-weight: 600; color: var(--tinta-2); }
   .historia__nums dd { font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem); margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
-  .historia__frase { margin: 1.8rem 0 0; padding: .9rem 1.2rem; background: var(--azul); color: #fff; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; display: inline-block; border-radius: 3px; }
+  .historia__frase { margin: 1.8rem 0 0; padding: .9rem 1.2rem; background: var(--azul); color: #fff; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; display: inline-block; border-radius: var(--r); }
 
   /* ---------- motivo ---------- */
   .motivos { border: 0; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .55rem; max-width: 40rem; }
   .motivos label { position: relative; }
   .motivos input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-  .motivos span { display: block; padding: .6rem 1rem; border-radius: 999px; font-weight: 700; font-size: .95rem; color: #fff; box-shadow: inset 0 0 0 2px hsl(0 0% 100% / .55); transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out); }
+  .motivos span { display: block; padding: .6rem 1rem; border-radius: var(--r); font-weight: 700; font-size: .95rem; color: #fff; box-shadow: inset 0 0 0 2px hsl(0 0% 100% / .55); transition: background-color 150ms var(--sc-ease-out), color 150ms var(--sc-ease-out); }
   .motivos input:checked + span { background: #fff; color: var(--azul); box-shadow: none; }
   .motivos input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
   @media (hover: hover) and (pointer: fine) { .motivos label:hover span { background: hsl(0 0% 100% / .14); } .motivos label:hover input:checked + span { background: #fff; } }
@@ -282,16 +291,17 @@
     .logo__sub { font-size: .5rem; letter-spacing: .32em; }
     .bar .btn { padding: .6rem .8rem; font-size: .82rem; }
     .bar .btn svg { display: none; }
-    .hero__foto img { object-position: 38% 30%; }
-    .faixa .wrap { grid-template-columns: 1fr; }
-    .faixa div, .faixa div:first-child { padding: 1.2rem 0; border-left: 0; border-top: 1px solid hsl(0 0% 100% / .2); }
-    .faixa div:first-child { border-top: 0; }
+    .hero .wrap { padding-top: calc(3.5rem + 44svh); padding-bottom: 2.5rem; }
+    .cena { --W: calc(50svh * 1.7775); top: 3.5rem; translate: none; left: calc(56vw - .43 * var(--W)); }
+    .cena:not(.cena--frente) { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 92%); mask-image: linear-gradient(180deg, #000 60%, transparent 92%); }
+    .hero::before { background: linear-gradient(0deg, var(--marinho) 0%, var(--marinho) 34%, hsl(229 80% 10% / .4) 52%, transparent 66%), linear-gradient(180deg, hsl(229 80% 8% / .55) 0%, transparent 16%); }
+    .mosaico__titulo { padding: 0 0 1rem; }
     .plano--sab .checks { grid-template-columns: 1fr; }
     .out { grid-template-columns: 1fr; }
     .final::before { background: linear-gradient(0deg, hsl(229 80% 9% / .95) 20%, hsl(229 80% 11% / .7) 70%, hsl(229 80% 12% / .4)); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__foto img, .hero .wrap { transform: none !important; }
+    .cena__fundo, .cena__atleta { transform: none !important; }
   }
 </style>
 </head>
@@ -300,19 +310,24 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Emblema redesenhado a partir do logo do perfil (círculo azul, anel, corredor e ondas) -->
-    <mask id="anel-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-      <circle cx="54" cy="54" r="35" fill="#fff"/>
-      <circle cx="50.5" cy="51" r="31" fill="#000"/>
-      <path d="M0 0 H62 L40 50 L0 62 Z" fill="#000"/>
-    </mask>
-    <symbol id="emblema" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="50" fill="#1E4DD7"/>
-      <rect width="100" height="100" fill="#fff" mask="url(#anel-m)"/>
-      <path d="M5 50 C17 42 29 46 39 50 C45 52.5 50 53.5 55 52.5 C49 57.5 42 58 35 55.5 C25 52 15 49 5 50 Z" fill="#fff"/>
-      <path d="M10 61 C21 55 31 58 40 61 C45 62.5 49 62.5 53 61.5 C47 66 40 66.5 33 64.5 C25 62.5 17 60.5 10 61 Z" fill="#fff"/>
-      <circle cx="67" cy="29" r="6" fill="#fff"/>
-      <path d="M62 37.5 L53 55" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      <path d="M60 41 L69 45.5 L75.5 38.5 M59 41 L49 40 L45 33.5 M53 55 L64 61.5 L63 74.5 M53 55 L45.5 65.5 L34.5 64" stroke="#fff" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Emblema redesenhado a partir da estampa da camiseta: anel aberto, corredor e duas ondas -->
+    <symbol id="emblema" viewBox="105 -25 530 530">
+      <clipPath id="emblema-c"><circle cx="370" cy="240" r="265"/></clipPath>
+      <circle cx="370" cy="240" r="265" fill="#1E4DD7"/>
+      <g clip-path="url(#emblema-c)">
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M246 186 A185 185 0 1 1 318 400" stroke-width="22"/>
+        <path d="M336 98 A174 174 0 0 1 478 80" stroke-width="11"/>
+        <path d="M468 200 C456 226 446 248 434 270" stroke-width="44"/>
+        <path d="M474 204 C496 216 520 226 540 222 C556 218 566 206 576 194" stroke-width="26"/>
+        <path d="M440 272 C470 282 494 290 512 300 C506 320 498 338 486 356" stroke-width="30"/>
+        <path d="M430 276 C418 300 406 326 396 350 C388 370 380 388 370 404" stroke-width="30"/>
+        <path d="M462 206 C440 214 420 226 400 242" stroke-width="26"/>
+      </g>
+      <circle cx="496" cy="156" r="30" fill="#fff"/>
+      <path fill="#fff" d="M104 278 C168 246 232 208 290 216 C334 222 364 232 408 230 C382 252 344 260 298 256 C232 250 172 264 104 278 Z"/>
+      <path fill="#fff" d="M72 392 C142 334 232 288 318 270 C354 263 386 254 414 240 C392 272 356 294 314 304 C232 322 156 352 72 392 Z"/>
+      </g>
     </symbol>
     <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="zap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
@@ -339,29 +354,22 @@
 <main id="topo">
 
   <section class="hero on-dark" aria-labelledby="h1">
-    <div class="hero__foto"><img src="fotos/hero.jpg" width="1400" height="932" alt="Atletas do Time Azul reunidos antes da largada da Corrida da UFGD, com a tenda azul da assessoria ao fundo" fetchpriority="high"></div>
+    <div class="cena" aria-hidden="true"><img class="cena__fundo" src="fotos/capa-fundo.jpg" width="1600" height="900" alt="" fetchpriority="high"></div>
     <div class="wrap">
-      <p class="label">Caio Pompeu Assessoria Esportiva</p>
-      <h1 id="h1" class="t-big">Vem correr com o Time Azul</h1>
+      <p class="label">Treinador Caio Pompeu, CREF 010407-G/MS</p>
+      <h1 id="h1" class="t-big">Vem correr<br> com o Time Azul</h1>
       <p class="hero__sub">Assessoria de corrida há 11 anos. Treinos presenciais em Dourados/MS e online para qualquer cidade.</p>
       <div class="hero__acoes">
         <a class="btn btn--zap" href="https://wa.me/5567996387504?text=Oi%20Caio!%20Quero%20come%C3%A7ar%20a%20correr%20com%20o%20Time%20Azul." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#zap"/></svg>Comece a correr</a>
         <a class="btn btn--linha" href="#treinos">Ver como funciona</a>
       </div>
     </div>
-  </section>
-
-  <section class="faixa" aria-label="Sobre a assessoria">
-    <div class="wrap">
-      <div><b>11 anos</b><span>de assessoria de corrida</span></div>
-      <div><b>CREF 010407-G/MS</b><span>profissional de Educação Física registrado</span></div>
-      <div><b>Dourados + online</b><span>treine perto ou de onde estiver</span></div>
-    </div>
+    <div class="cena cena--frente"><img class="cena__atleta" src="fotos/capa-atleta.webp" alt="Atleta do Time Azul correndo de regata azul e tênis vermelho" fetchpriority="high"></div>
   </section>
 
   <section class="sec" id="treinos">
     <div class="wrap">
-      <div class="sec__head" data-sc-in data-sc-stagger="60">
+      <div class="sec__head sec__head--pilha" data-sc-in data-sc-stagger="60">
         <div>
           <h2 class="t-big t-h2">Do primeiro quilômetro à meia maratona</h2>
         </div>
@@ -415,37 +423,44 @@
           <p class="p">Além dos treinos, o ano tem encontros que já viraram tradição. União, parceria e amizade.</p>
         </div>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/namorados.jpg" alt="Casal se beijando na chegada da Corrida dos Namorados" loading="lazy"><span class="ev__tag">3ª edição</span></div>
+          <div class="ev__img"><img src="fotos/namorados.jpg" alt="Casal se beijando na chegada da Corrida dos Namorados" loading="lazy"></div>
+          <p class="ev__quando">3ª edição</p>
           <h3>Corrida dos Namorados</h3>
           <p>O amor é azul. Casais correndo juntos todo mês de junho.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/revezamento.jpg" alt="Duplas reunidas no Revezamento em Duplas" loading="lazy"><span class="ev__tag">3ª edição</span></div>
+          <div class="ev__img"><img src="fotos/revezamento.jpg" alt="Duplas reunidas no Revezamento em Duplas" loading="lazy"></div>
+          <p class="ev__quando">3ª edição</p>
           <h3>Revezamento em Duplas</h3>
           <p>Uma manhã de parceria, com dois atletas dividindo o percurso.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/carnaval.jpg" alt="Alunas fantasiadas no bloco de carnaval do Time Azul" loading="lazy" style="object-position:50% 35%"><span class="ev__tag">Carnaval 2026</span></div>
+          <div class="ev__img"><img src="fotos/carnaval.jpg" alt="Alunas fantasiadas no bloco de carnaval do Time Azul" loading="lazy" style="object-position:50% 35%"></div>
+          <p class="ev__quando">Carnaval 2026</p>
           <h3>Bloco Unidos do Time Azul</h3>
           <p>Corrida e carnaval combinam. O bloco saiu fantasiado e de tênis.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/natal.jpg" alt="Grupo comemorando no Treino de Natal Solidário, com Papai Noel" loading="lazy" style="object-position:50% 40%"><span class="ev__tag">Dezembro</span></div>
+          <div class="ev__img"><img src="fotos/natal.jpg" alt="Grupo comemorando no Treino de Natal Solidário, com Papai Noel" loading="lazy" style="object-position:50% 40%"></div>
+          <p class="ev__quando">Dezembro</p>
           <h3>Treino de Natal Solidário</h3>
           <p>O último treino do ano, com o time inteiro reunido.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/outubro-rosa.jpg" alt="Alunas e alunos de rosa no treino do Outubro Rosa" loading="lazy" style="object-position:55% 50%"><span class="ev__tag">Outubro</span></div>
+          <div class="ev__img"><img src="fotos/outubro-rosa.jpg" alt="Alunas e alunos de rosa no treino do Outubro Rosa" loading="lazy" style="object-position:55% 50%"></div>
+          <p class="ev__quando">Outubro</p>
           <h3>Outubro Rosa</h3>
           <p>O azul vira rosa, com treino e café de confraternização.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/assessorias.jpg" alt="Largada da Corrida das Assessorias com o pórtico Porto Track and Field" loading="lazy" style="object-position:30% 50%"><span class="ev__tag">Setembro</span></div>
+          <div class="ev__img"><img src="fotos/assessorias.jpg" alt="Largada da Corrida das Assessorias com o pórtico Porto Track and Field" loading="lazy" style="object-position:30% 50%"></div>
+          <p class="ev__quando">Setembro</p>
           <h3>Corrida das Assessorias</h3>
           <p>Porto Track&amp;Field Experience Running, organizada junto com outras assessorias de Dourados.</p>
         </article>
         <article class="ev">
-          <div class="ev__img"><img src="fotos/cafe.jpg" alt="Alunos no café da manhã de confraternização" loading="lazy"><span class="ev__tag">Confraternização</span></div>
+          <div class="ev__img"><img src="fotos/cafe.jpg" alt="Alunos no café da manhã de confraternização" loading="lazy"></div>
+          <p class="ev__quando">Confraternização</p>
           <h3>Café da manhã do time</h3>
           <p>Depois do treino, mesa posta para conversar e celebrar junto.</p>
         </article>
@@ -476,15 +491,12 @@
 
   <section class="sec provas" id="provas" aria-labelledby="h-provas">
     <div class="wrap">
-      <div class="sec__head" data-sc-in data-sc-stagger="60">
-        <div>
-          <h2 id="h-provas" class="t-big t-h2">Da primeira prova à Bonito 21K</h2>
-        </div>
-        <p class="p">Bonito 21K, Buenos Aires, Corrida da UFGD e as provas de Dourados. Na largada ou na chegada, o Time Azul vai junto.</p>
-      </div>
       <div class="mosaico">
-        <figure class="a"><img src="fotos/prova-1.jpg" alt="Atleta do Time Azul correndo em asfalto molhado" loading="lazy" style="object-position:50% 40%"></figure>
-        <figure class="b"><img src="fotos/prova-4.jpg" alt="Atleta com número de peito correndo entre as árvores" loading="lazy"></figure>
+        <div class="mosaico__titulo" data-sc-in data-sc-stagger="60">
+          <h2 id="h-provas" class="t-big t-h2">Da primeira prova à Bonito 21K</h2>
+          <p class="p">Bonito 21K, Buenos Aires, Corrida da UFGD e as provas de Dourados. Na largada ou na chegada, o Time Azul vai junto.</p>
+        </div>
+        <figure class="a"><img src="fotos/prova-4.jpg" alt="Atleta com número de peito correndo entre as árvores" loading="lazy" style="object-position:50% 25%"></figure>
         <figure><img src="fotos/prova-6.jpg" alt="Pódio de prova com atletas premiados" loading="lazy"></figure>
         <figure><img src="fotos/prova-7.jpg" alt="Dupla do Time Azul mostrando as medalhas" loading="lazy" style="object-position:50% 30%"><figcaption>Medalha no peito</figcaption></figure>
         <figure><img src="fotos/prova-5.jpg" alt="Atletas correndo em Buenos Aires em frente à Casa Rosada" loading="lazy" style="object-position:50% 45%"><figcaption>Buenos Aires</figcaption></figure>
@@ -500,12 +512,12 @@
       <div data-sc-in data-sc-stagger="60">
         <h2 id="h-pace" class="t-big t-h2">Qual é o seu pace?</h2>
         <p class="p">Coloque a distância e o tempo da sua prova ou treino. A calculadora mostra o ritmo por quilômetro e quanto dá uma volta na pista.</p>
-        <div class="raias">
+        <details class="raias">
+          <summary>Distância de cada raia</summary>
           <table>
-            <caption>Distância das raias</caption>
             <tbody id="raias-body"></tbody>
           </table>
-        </div>
+        </details>
       </div>
       <form class="calc" id="calc" novalidate>
         <fieldset>
@@ -657,16 +669,30 @@ ScrollCraft.mount(document.body);
   function under(y0) { return darks.some(function (s) { var r = s.getBoundingClientRect(); return r.top < y0 && r.bottom > y0; }); }
 
   // barra: transparente sobre a foto do topo, depois branca (ou marinho sobre seções escuras)
-  var ticking = false;
+  var ticking = false, sy = 0, mx = 0, my = 0;
+  var fundo = document.querySelector('.cena__fundo'), atleta = document.querySelector('.cena__atleta');
+  // fundo anda devagar, atleta avança para a direita: a distância entre os dois vira profundidade
+  function paint() {
+    fundo.style.setProperty('--fx', (-mx * 10).toFixed(1) + 'px');
+    fundo.style.setProperty('--fy', (sy * 0.42 - my * 6).toFixed(1) + 'px');
+    atleta.style.setProperty('--ax', (sy * 0.22 + mx * 18).toFixed(1) + 'px');
+    atleta.style.setProperty('--ay', (sy * 0.16 + my * 8).toFixed(1) + 'px');
+  }
+  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+      if (scrollY < hero.offsetHeight) requestAnimationFrame(paint);
+    });
+  }
   function onScroll() {
     if (ticking) return; ticking = true;
     requestAnimationFrame(function () {
       var y = scrollY, h = hero.offsetHeight;
-      var past = y > h - 90;
+      var past = y > 24;
       var dark = under(40);
       bar.classList.toggle('solid', past && !dark);
       bar.classList.toggle('dark', past && dark);
-      if (!reduce && y < h) hero.style.setProperty('--hy', (y * 0.25).toFixed(1));
+      if (!reduce && y < h) { sy = y; paint(); }
       ticking = false;
     });
   }
